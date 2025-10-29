@@ -1,21 +1,14 @@
 // find
 const getUserById = (array, num) => {
-  if (num > array.length - 1) {
-    return undefined
-  }
+
   const person = array.find((arr) => arr.id === num);
-  console.log(person)
+  return person
 };
 
 // findIndex
 const getIndexOfApple = (fruit) => {
-  const apple = { name: "apple" }
-  const check = fruit.findIndex((fruits) => fruits.name = fruit)
-  if (check !== apple) {
-    return -1
-  } else {
-    return array.findIndex(fruit[check])
-  }
+  const index = fruit.findIndex((apples) => apples.name === "apple")
+  return index
 };
 
 // reduce
@@ -26,7 +19,10 @@ const getSquaredTotal = (array) => {
 
 // every
 const hasOnlyEvenNumbers = (array) => {
-  const isEven = (currentValue) => currentValue % 2;
+  if (array.length === 0) {
+    return false
+  }
+  const isEven = (curr) => curr % 2 === 0;
   return array.every(isEven)
 };
 
@@ -71,55 +67,56 @@ const numberOfLongWords = (array) => {
   }
 };
 
-const numberOfCharacters = (array) => {
-
+const numberOfCharacters = (string) => {
+  const array = string.split("")
+  const repeat = {}
+  array.forEach(letter => {
+    repeat[letter] = (repeat[letter] || 0) + 1;
+  });
+  return repeat
 };
 
 const removeJerkFromCompany = (array) => {
   const jerk = array.findIndex((jerky) => jerky.personality === "jerk")
-  const jerkNames = array.map((names) => names.pop(jerk))
-  return jerkNames
+  if (jerk !== -1) {
+    array.splice(jerk, 1);
+  }
+  return array;
 };
 
 const chosenCoordinates = (array, num) => {
   const sum = array.map(arr => arr.reduce((acc, curr) => acc + curr, 0))
-  const coord = sum.findIndex((coords) => coords = num)
-  if (sum === num) {
-    return array[coord]
-  } else {
-    return undefined
-  }
+  const coord = sum.findIndex((arr) => arr === num)
+  return array[coord]
 };
 
 // Sorting Functions
 const sortWords = (array) => {
-  const sorted = array.toSort()
+  const sorted = array.toSorted()
   return sorted
 };
 
 const sortNumbers = (array) => {
-  const sorted = array.sort((a, b) => a - b)
+  const sorted = array.toSorted((a, b) => a - b)
   return sorted
 };
 
 const sortNumbersBetter = (array, iffy) => {
-  const sorted = array.toSort((a, b) => a - b)
-  const revevse = sorted.revevse()
+  const sorted = array.toSorted((a, b) => a - b)
   if (iffy === true) {
-    return revevse
+    return sorted.reverse()
   } else {
     return sorted
   }
 };
 
 const sortUsersByOrder = (array) => {
-  const sorted = array.toSort((a, b) => a.order - b.order)
+  const sorted = array.toSorted((a, b) => a.order - b.order)
   return sorted
 };
 
 const sortUsersByName = (array) => {
-  const sorted = array.toSort((arr) => arr.name)
-  return sorted
+  return [...array].sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
 };
 
 module.exports = {
