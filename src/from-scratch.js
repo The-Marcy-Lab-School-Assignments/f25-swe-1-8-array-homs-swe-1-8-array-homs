@@ -1,32 +1,32 @@
 // find
 const getUserById = (array, num) => {
-  if (num > array.length) {
+  if (num > array.length - 1) {
     return undefined
   }
-  const person = array.find((arr) => arr.id = num);
+  const person = array.find((arr) => arr.id === num);
   console.log(person)
 };
 
 // findIndex
 const getIndexOfApple = (fruit) => {
   const apple = { name: "apple" }
-  const check = fruit.find((fruits) => fruits.name = fruit)
+  const check = fruit.findIndex((fruits) => fruits.name = fruit)
   if (check !== apple) {
     return -1
   } else {
-    return array.findIndex(check)
+    return array.findIndex(fruit[check])
   }
 };
 
 // reduce
 const getSquaredTotal = (array) => {
-  const newArray = array.reduce((accumulator, currentValue) => accumulator + currentValue * 2, 0)
-  return newArray
+  const sum = array.reduce((accumulator, currentValue) => accumulator + currentValue ** 2, 0)
+  return sum
 };
 
 // every
 const hasOnlyEvenNumbers = (array) => {
-  const isEven = (currentValue) => currentValue % 2 === 0;
+  const isEven = (currentValue) => currentValue % 2;
   return array.every(isEven)
 };
 
@@ -43,8 +43,8 @@ const roundAll = (array) => {
 };
 
 const onlyStrings = (array) => {
-  const strings = strings.filter((arr) => typeof arr === "string")
-  return string
+  const strings = array.filter((arr) => typeof arr === "string")
+  return strings
 };
 
 const stringsToLength = (array) => {
@@ -63,7 +63,7 @@ const totalGreaterThanGiven = (array, num) => {
 };
 
 const numberOfLongWords = (array) => {
-  const words = words.filter((word) => word.length > 4)
+  const words = array.filter((word) => word.length > 4)
   if (words.length > 0) {
     return words.length
   } else {
@@ -76,15 +76,15 @@ const numberOfCharacters = (array) => {
 };
 
 const removeJerkFromCompany = (array) => {
-  const jerk = array.filter((jerky) => jerky.personality === "jerk")
-  const jerkNames = jerk.map((names) => names.name)
+  const jerk = array.findIndex((jerky) => jerky.personality === "jerk")
+  const jerkNames = array.map((names) => names.pop(jerk))
   return jerkNames
 };
 
 const chosenCoordinates = (array, num) => {
   const sum = array.map(arr => arr.reduce((acc, curr) => acc + curr, 0))
   const coord = sum.findIndex((coords) => coords = num)
-  if (sum = num) {
+  if (sum === num) {
     return array[coord]
   } else {
     return undefined
@@ -93,7 +93,7 @@ const chosenCoordinates = (array, num) => {
 
 // Sorting Functions
 const sortWords = (array) => {
-  const sorted = array.sort()
+  const sorted = array.toSort()
   return sorted
 };
 
@@ -103,21 +103,22 @@ const sortNumbers = (array) => {
 };
 
 const sortNumbersBetter = (array, iffy) => {
-  const sorted = array.sort((a, b) => a - b)
+  const sorted = array.toSort((a, b) => a - b)
+  const revevse = sorted.revevse()
   if (iffy === true) {
-    return sorted.revevse()
+    return revevse
   } else {
     return sorted
   }
 };
 
 const sortUsersByOrder = (array) => {
-  const sorted = array.sort((a, b) => a.order - b.order)
+  const sorted = array.toSort((a, b) => a.order - b.order)
   return sorted
 };
 
 const sortUsersByName = (array) => {
-  const sorted = array.sort(arr.name)
+  const sorted = array.toSort((arr) => arr.name)
   return sorted
 };
 
